@@ -1,0 +1,13 @@
+User-agent: *
+Allow: /
+
+# Sitemap location
+Sitemap: https://blank-image-generator.pages.dev/sitemap.xml
+
+# Crawl delay (be nice to servers)
+Crawl-delay: 0
+
+# Disallow common bot traps
+Disallow: /api/
+Disallow: /.git/
+Disallow: /.env
