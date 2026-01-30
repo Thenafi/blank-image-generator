@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blank Canvas - Image Generator & Pattern Creator</title>
+    <meta name="description" content="Create custom blank images with precise dimensions, vibrant colors, and emoji patterns. Download as PNG or JPG instantly.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="app-header">
+            <div class="logo">
+                <div class="logo-icon">
+                    <div class="logo-spark"></div>
+                    <div class="logo-spark"></div>
+                    <div class="logo-spark"></div>
+                </div>
+                <h1>Blank Canvas</h1>
+            </div>
+            <p class="tagline">Create. Color. Download.</p>
+        </header>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <!-- Controls Panel -->
+            <aside class="controls-panel">
+                <div class="control-section">
+                    <h2 class="section-title">
+                        <span class="icon">📐</span>
+                        Canvas Size
+                    </h2>
+                    <div class="size-controls">
+                        <div class="input-group">
+                            <label for="width">Width</label>
+                            <div class="input-wrapper">
+                                <input type="number" id="width" value="800" min="1" max="4000">
+                                <span class="unit">px</span>
+                            </div>
+                        </div>
+                        <div class="input-group">
+                            <label for="height">Height</label>
+                            <div class="input-wrapper">
+                                <input type="number" id="height" value="600" min="1" max="4000">
+                                <span class="unit">px</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="quick-sizes">
+                        <button class="quick-size-btn" data-width="1920" data-height="1080">1920×1080</button>
+                        <button class="quick-size-btn" data-width="1080" data-height="1080">1080×1080</button>
+                        <button class="quick-size-btn" data-width="1080" data-height="1920">1080×1920</button>
+                    </div>
+                </div>
+
+                <div class="control-section">
+                    <h2 class="section-title">
+                        <span class="icon">🎨</span>
+                        Background Color
+                    </h2>
+                    <div class="color-picker-container">
+                        <input type="color" id="bgColor" value="#6366f1">
+                        <div class="color-presets">
+                            <button class="color-preset" data-color="#6366f1" style="background: #6366f1"></button>
+                            <button class="color-preset" data-color="#ec4899" style="background: #ec4899"></button>
+                            <button class="color-preset" data-color="#8b5cf6" style="background: #8b5cf6"></button>
+                            <button class="color-preset" data-color="#10b981" style="background: #10b981"></button>
+                            <button class="color-preset" data-color="#f59e0b" style="background: #f59e0b"></button>
+                            <button class="color-preset" data-color="#ef4444" style="background: #ef4444"></button>
+                            <button class="color-preset" data-color="#06b6d4" style="background: #06b6d4"></button>
+                            <button class="color-preset" data-color="#1f2937" style="background: #1f2937"></button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="control-section">
+                    <h2 class="section-title">
+                        <span class="icon">✨</span>
+                        Emoji Patterns
+                    </h2>
+                    <div class="emoji-controls">
+                        <div class="emoji-picker-wrapper">
+                            <input type="text" id="emojiInput" placeholder="Enter emoji" maxlength="2">
+                            <div class="emoji-presets">
+                                <button class="emoji-btn" data-emoji="⭐">⭐</button>
+                                <button class="emoji-btn" data-emoji="❤️">❤️</button>
+                                <button class="emoji-btn" data-emoji="🔥">🔥</button>
+                                <button class="emoji-btn" data-emoji="✨">✨</button>
+                                <button class="emoji-btn" data-emoji="🎨">🎨</button>
+                                <button class="emoji-btn" data-emoji="🌟">🌟</button>
+                                <button class="emoji-btn" data-emoji="💫">💫</button>
+                                <button class="emoji-btn" data-emoji="🎯">🎯</button>
+                            </div>
+                        </div>
+                        <div class="emoji-size-control">
+                            <label for="emojiSize">Size: <span id="emojiSizeValue">48</span>px</label>
+                            <input type="range" id="emojiSize" min="20" max="200" value="48">
+                        </div>
+                        <button id="clearEmojis" class="btn-secondary">Clear All Emojis</button>
+                    </div>
+                </div>
+
+                <div class="control-section">
+                    <h2 class="section-title">
+                        <span class="icon">💾</span>
+                        Download
+                    </h2>
+                    <div class="download-controls">
+                        <button id="downloadPNG" class="btn-primary">
+                            <span class="btn-icon">📥</span>
+                            Download PNG
+                        </button>
+                        <button id="downloadJPG" class="btn-primary btn-secondary-variant">
+                            <span class="btn-icon">📥</span>
+                            Download JPG
+                        </button>
+                    </div>
+                </div>
+            </aside>
+
+            <!-- Canvas Area -->
+            <main class="canvas-area">
+                <div class="canvas-header">
+                    <div class="canvas-info">
+                        <span class="canvas-dimensions">800 × 600 px</span>
+                        <span class="canvas-hint">Click to place emojis</span>
+                    </div>
+                </div>
+                <div class="canvas-wrapper" id="canvasWrapper">
+                    <canvas id="canvas"></canvas>
+                    <div class="canvas-overlay" id="canvasOverlay"></div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
